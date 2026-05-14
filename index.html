@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maid by Mama T's — Cleaning Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ───────────────────────────────────────────── */
+    :root {
+      --cream:     #F7EEE7;
+      --cream-mid: #EFE0D4;
+      --sage:      #6B7A58;
+      --sage-dark: #4A5538;
+      --sage-light:#8FA07A;
+      --rose:      #C97A8C;
+      --rose-light:#E8B4C0;
+      --rose-dark: #A65A6E;
+      --text:      #3C3030;
+      --text-soft: #6B5C58;
+      --white:     #FFFFFF;
+    }
+
+    /* ── Reset ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ─────────────────────────────────────────────── */
+    nav {
+      background: var(--sage-dark);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--rose-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(155deg, var(--sage-dark) 0%, var(--sage) 55%, var(--sage-light) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-logo {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-light);
+    }
+    .hero-tagline {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.06em;
+      margin-top: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Section shell ───────────────────────────────────── */
+    section { padding: 4.5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--sage-dark);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rose-light);
+      max-width: 120px;
+    }
+    .divider-heart {
+      color: var(--rose);
+      font-size: 1rem;
+    }
+
+    /* ── Services ─────────────────────────────────────────── */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      border: 1px solid var(--cream-mid);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 6px 24px rgba(107,122,88,0.12);
+      transform: translateY(-3px);
+    }
+    .service-icon {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .service-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--sage-dark);
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .service-note {
+      font-size: 0.78rem;
+      color: var(--rose-dark);
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+
+    /* ── Pricing ──────────────────────────────────────────── */
+    #pricing {
+      background: linear-gradient(135deg, var(--cream) 0%, #EDE0D8 100%);
+    }
+    .pricing-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(74,85,56,0.12);
+      border: 2px solid var(--rose-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--rose), var(--sage));
+    }
+    .pricing-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 5rem);
+      color: var(--sage-dark);
+      line-height: 1;
+      margin-bottom: 0;
+    }
+    .pricing-unit {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .pricing-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+    .pricing-trust {
+      margin-top: 1.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--rose-dark);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Why us ───────────────────────────────────────────── */
+    #why { background: var(--sage-dark); color: var(--white); }
+    #why .section-title { color: var(--rose-light); }
+    #why .section-sub { color: rgba(255,255,255,0.7); }
+    #why .divider::before, #why .divider::after { background: rgba(255,255,255,0.2); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .why-item { padding: 1rem; }
+    .why-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--rose-light);
+      margin-bottom: 0.5rem;
+    }
+    .why-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── Contact ──────────────────────────────────────────── */
+    #contact { background: var(--white); }
+    .contact-box {
+      background: linear-gradient(135deg, var(--cream) 0%, #EDE0D8 100%);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      border: 1px solid var(--cream-mid);
+    }
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-icon.phone { background: #E8F4E8; }
+    .contact-icon.fb    { background: #E8EEF7; }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+    .contact-value a { color: var(--sage-dark); }
+    .contact-value a:hover { color: var(--rose-dark); }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      background: var(--sage-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--rose-light);
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-tagline {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1rem;
+    }
+    footer .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Responsive tweaks ────────────────────────────────── */
+    @media (max-width: 600px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.75rem; }
+      section { padding: 3rem 1.25rem; }
+      .pricing-card { padding: 2rem 1.5rem; }
+      .contact-box { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────── -->
+  <nav>
+    <span class="nav-brand">Maid by Mama T's</span>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-logo">
+      <img src="../logo.svg" alt="Maid by Mama T's logo" />
+    </div>
+    <p class="hero-eyebrow">Cleaning Services</p>
+    <h1>Maid by <em>Mama T's</em></h1>
+    <p class="hero-tagline">A helping hand for a cleaner, calmer home</p>
+    <div class="hero-badges">
+      <span class="badge">Reliable</span>
+      <span class="badge">Trusted</span>
+      <span class="badge">Cleaned with Care</span>
+    </div>
+  </header>
+
+  <!-- ── Services ─────────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Clean spaces, happy places — whatever you need, we've got you covered</p>
+      <div class="divider"><span class="divider-heart">♥</span></div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <span class="service-icon">🏠</span>
+          <div>
+            <p class="service-name">Weekly or Fortnightly Home Cleans</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">✨</span>
+          <div>
+            <p class="service-name">One Off Cleans</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🏢</span>
+          <div>
+            <p class="service-name">HMO Cleans</p>
+            <p class="service-note">Price on quotation</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🔑</span>
+          <div>
+            <p class="service-name">End of Tenancy Cleans</p>
+            <p class="service-note">Price on quotation</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🛏️</span>
+          <div>
+            <p class="service-name">Optional Bedding Change</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+              <!-- body -->
+              <rect x="3" y="3" width="30" height="30" rx="4" ry="4" fill="#6B7A58"/>
+              <!-- door circle -->
+              <circle cx="18" cy="21" r="9" fill="#c0d4b0" stroke="#4A5538" stroke-width="1.5"/>
+              <circle cx="18" cy="21" r="6" fill="none" stroke="#4A5538" stroke-width="1.2"/>
+              <!-- drum reflection -->
+              <path d="M14 18 Q16 15 20 17" stroke="rgba(255,255,255,0.5)" stroke-width="1" fill="none" stroke-linecap="round"/>
+              <!-- top panel -->
+              <rect x="3" y="3" width="30" height="8" rx="4" ry="0" fill="#4A5538"/>
+              <rect x="3" y="7" width="30" height="4" fill="#4A5538"/>
+              <!-- indicator dots -->
+              <circle cx="9" cy="7" r="1.8" fill="#C97A8C"/>
+              <circle cx="14" cy="7" r="1.8" fill="#8FA07A"/>
+              <!-- dial -->
+              <circle cx="27" cy="7" r="2.5" fill="#6B7A58" stroke="#c0d4b0" stroke-width="1"/>
+            </svg>
+          </span>
+          <div>
+            <p class="service-name">Laundry</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🛒</span>
+          <div>
+            <p class="service-name">Grocery Shop</p>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-icon">🐾</span>
+          <div>
+            <p class="service-name">Dog Walking</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pricing ───────────────────────────────────── -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple, Honest Pricing</h2>
+      <p class="section-sub">No hidden fees — just a great clean at a fair price</p>
+      <div class="divider"><span class="divider-heart">♥</span></div>
+      <div class="pricing-card">
+        <p class="pricing-label">Starting from</p>
+        <p class="pricing-amount">£20</p>
+        <p class="pricing-unit">per hour</p>
+        <ul class="pricing-features">
+          <li>Weekly &amp; fortnightly regular cleans</li>
+          <li>One-off cleans</li>
+          <li>Bedding changes &amp; laundry</li>
+          <li>Grocery shopping &amp; dog walking</li>
+        </ul>
+        <p class="pricing-note">HMO &amp; end of tenancy cleans priced individually — get in touch for a free quote.</p>
+        <p class="pricing-trust">Reliable · Trusted · Cleaned with Care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Us ─────────────────────────────────────── -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title">Clean Homes, Happier Lives</h2>
+      <p class="section-sub">Here's why our clients keep coming back</p>
+      <div class="divider"><span class="divider-heart">♥</span></div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <h3 class="why-title">Trustworthy</h3>
+          <p class="why-desc">A familiar, friendly face every visit — no strangers in your home.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⏰</div>
+          <h3 class="why-title">Reliable</h3>
+          <p class="why-desc">We show up on time, every time, so you never have to chase.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💚</div>
+          <h3 class="why-title">With Care</h3>
+          <p class="why-desc">Every clean is done with the attention and love your home deserves.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🏡</div>
+          <h3 class="why-title">Flexible</h3>
+          <p class="why-desc">From regular visits to one-offs, we fit around your life — not the other way round.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Ready for a cleaner, calmer home? We'd love to hear from you.</p>
+      <div class="divider"><span class="divider-heart">♥</span></div>
+      <div class="contact-box">
+        <div class="contact-methods">
+
+          <div class="contact-item">
+            <div class="contact-icon phone">📞</div>
+            <div>
+              <p class="contact-label">Call or text</p>
+              <p class="contact-value"><a href="tel:07590654370">07590 654370</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon fb">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <path fill="#1877F2" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="contact-label">Find us on Facebook</p>
+              <p class="contact-value">Maid by Mama T's Cleaning Services</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer>
+    <p class="footer-brand">Maid by Mama T's Cleaning Services</p>
+    <p class="footer-tagline">✦ A helping hand for a cleaner, calmer home ✦</p>
+    <p class="footer-copy">© 2025 Maid by Mama T's · Clean Spaces, Happy Places</p>
+  </footer>
+
+</body>
+</html>
